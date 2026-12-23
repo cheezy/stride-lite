@@ -316,7 +316,7 @@ docs/
         ...
 ```
 
-`goal.md` and each `taskN.md` are plain markdown — readable in any editor, reviewable in any PR, diffable in `git log`. The structure mirrors the Stride goal/task field contracts so the docs can be hand-copied (or scripted) into a Stride board later without reformatting.
+`goal.md` and each `taskN.md` are plain markdown — readable in any editor, reviewable in any PR, diffable in `git log`. The structure mirrors the Stride goal/task field contracts so the docs can be hand-copied (or scripted) into a Stride board later without reformatting. A task that belongs to a goal already on the board also needs `parent_goal` in its create request; "When the task belongs to a goal already in Stride" in `skills/stride-lite-create-task/SKILL.md` has the rules.
 
 The terminal PENDING → IMPLEMENTED move (added in **v0.10.0**) is performed by the workflow skill itself, after the `## after_goal` hook fires and before exit. It prefers `git mv` when the goal directory is git-tracked (preserves history); falls back to plain `mv` otherwise. Collisions on `IMPLEMENTED/<slug>/` resolve with `-2`, `-3`, … suffixes per `lib/resolve_output_path.md`'s semantics, so the archive never overwrites. Goals living outside `/PENDING/` (e.g., a custom `--output-dir` was used) are left where they are with a warning. Single-task files under `PENDING/tasks/` are NEVER moved — only goal directories.
 
