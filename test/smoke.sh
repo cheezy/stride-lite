@@ -2051,7 +2051,7 @@ assert_has "6c explains why it must follow 6b" "$XT_6C" \
 # sequence while leaving the explanation in place is the drift that matters, and
 # it is what silently skips the security check on the common path.
 assert_has "the ordinary review loop re-runs 6c" "$XT_STEP7" \
-    "re-run Steps 5, 6, **6c** and 7 in sequence"
+    "re-run Steps 6, **6c** and 7 in sequence"
 assert_has "the ordinary re-run set says why 6a and 6b stay out" "$XT_STEP7" \
     "6c is in the ordinary re-run set"
 
@@ -2291,7 +2291,35 @@ assert_has "the clamp is performed by a step, not just described" "$XT_SKILL" \
 assert_has "the clamp names the min it applies" "$XT_SKILL" \
     "min(max_review_iterations, 2)"
 assert_eq "the ceiling carries its canon anchor exactly once" \
-  "$(grep -c 'canon:review-round-cap v1' "$XT_SKILL")" "1"
+  "$(grep -c 'canon:review-round-cap v2' "$XT_SKILL")" "1"
+
+# Round two is earned, never automatic (canon v2).
+assert_has "round two has to be earned" "$XT_SKILL" \
+    "**Round two must be earned.**"
+assert_has "a code-path fix earns round two" "$XT_SKILL" \
+    "a fix changed a **code path**, as defined below;"
+assert_has "a critical earns round two" "$XT_SKILL" \
+    "round one reported a \`critical\`;"
+assert_has "a security finding earns round two by category or subject" "$XT_SKILL" \
+    "round one reported a security finding at any severity, by its \`category\` or by its subject;"
+assert_has "a standing escalation earns round two" "$XT_SKILL" \
+    "a Step 6a or Step 6c escalation is standing;"
+assert_has "a report that cannot be judged earns round two" "$XT_SKILL" \
+    "the report was prose-only, or its \`issues[]\` was absent or empty"
+assert_has "doubt runs round two" "$XT_SKILL" \
+    "If you cannot tell whether one applies, run round two."
+assert_has "without a trigger the task completes on round one" "$XT_SKILL" \
+    "**With none of them, there is no round two.** Go to Step 8 on round one's report"
+assert_has "an unsure path counts as code" "$XT_SKILL" \
+    "A path that fits none of them, or that you are unsure of, is code."
+assert_has "the hooks file counts as code" "$XT_SKILL" \
+    "So is the hooks file, \`.stride_lite.md\`, although it is markdown"
+assert_has "the loop-back asks whether round two is earned" "$XT_SKILL" \
+    "**If round two is earned**, re-run Steps 6,"
+assert_has "the completion conditions name the third ending" "$XT_SKILL" \
+    "one of the three sanctioned non-approval termini"
+assert_has "a fix with no second review is recorded" "$XT_SKILL" \
+    "**and any fixed without a second review**, marked as fixed"
 
 # The four-way ceiling disposition. The critical carve-out MUST stay bounded --
 # an unbounded "one further round" re-applies to its own post-state and hands
