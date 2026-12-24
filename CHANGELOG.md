@@ -2,7 +2,7 @@
 
 All notable changes to **Stride Lite** are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.18.0] — 2026-12-23
 
 ### Added — `parent_goal`: add a task to a goal already in Stride (W3319, a port of stride W3313)
 
